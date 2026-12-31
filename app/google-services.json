@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "543789049171",
+    "project_id": "vibechat-be3fe",
+    "storage_bucket": "vibechat-be3fe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543789049171:android:72325e714eeeb894192da6",
+        "android_client_info": {
+          "package_name": "com.vibechat.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnPvOQSi4sW5XUQovECfyo-WxgfPFIydU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
