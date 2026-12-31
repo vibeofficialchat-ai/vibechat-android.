@@ -26,20 +26,11 @@ jobs:
           python3 - <<'EOF'
           from PIL import Image, ImageDraw
           import os
-
-          sizes = {
-              'mipmap-mdpi': 48,
-              'mipmap-hdpi': 72,
-              'mipmap-xhdpi': 96,
-              'mipmap-xxhdpi': 144,
-              'mipmap-xxxhdpi': 192,
-          }
-
+          sizes = {'mipmap-mdpi':48,'mipmap-hdpi':72,'mipmap-xhdpi':96,'mipmap-xxhdpi':144,'mipmap-xxxhdpi':192}
           src_path = 'icon.png'
           for folder, size in sizes.items():
               if os.path.exists(src_path):
-                  img = Image.open(src_path).convert('RGBA')
-                  img = img.resize((size, size), Image.LANCZOS)
+                  img = Image.open(src_path).convert('RGBA').resize((size, size), Image.LANCZOS)
               else:
                   img = Image.new('RGBA', (size, size), (15, 15, 20, 255))
                   d = ImageDraw.Draw(img)
@@ -65,3 +56,12 @@ jobs:
         with:
           name: vibe-chat-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1
+          name: Vibe Chat v1.1
+          files: app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
