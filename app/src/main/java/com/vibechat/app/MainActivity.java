@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         webView = findViewById(R.id.webView);
+        checkForUpdate();
         swipeRefresh = findViewById(R.id.swipeRefresh);
         swipeRefresh.setColorSchemeColors(Color.parseColor("#2b5278"));
         swipeRefresh.setBackgroundColor(Color.parseColor("#0f0f14"));
