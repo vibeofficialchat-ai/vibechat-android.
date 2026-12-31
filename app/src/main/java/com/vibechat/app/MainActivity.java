@@ -46,7 +46,6 @@ public class MainActivity extends AppCompatActivity {
         }
 
         webView = findViewById(R.id.webView);
-        checkForUpdate();
         swipeRefresh = findViewById(R.id.swipeRefresh);
         swipeRefresh.setColorSchemeColors(Color.parseColor("#2b5278"));
         swipeRefresh.setBackgroundColor(Color.parseColor("#0f0f14"));
@@ -83,6 +82,38 @@ public class MainActivity extends AppCompatActivity {
             webView.reload();
             swipeRefresh.setRefreshing(false);
         });
+
+        checkForUpdate();
+    }
+
+    private void checkForUpdate() {
+        new Thread(() -> {
+            try {
+                java.net.URL url = new java.net.URL("https://raw.githubusercontent.com/vibeofficialchat-ai/vibechat-android/main/version.json");
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(5000);
+                java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(conn.getInputStream()));
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = br.readLine()) != null) sb.append(line);
+                br.close();
+                org.json.JSONObject json = new org.json.JSONObject(sb.toString());
+                int remoteCode = json.getInt("versionCode");
+                final String apkUrl = json.getString("apkUrl");
+                int currentCode = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                if (remoteCode > currentCode) {
+                    runOnUiThread(() -> new androidx.appcompat.app.AlertDialog.Builder(MainActivity.this)
+                            .setTitle("Доступно обновление")
+                            .setMessage("Вышла новая версия Vibe Chat. Скачать?")
+                            .setPositiveButton("Скачать", (d, w) -> {
+                                android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(apkUrl));
+                                startActivity(i);
+                            })
+                            .setNegativeButton("Позже", null)
+                            .show());
+                }
+            } catch (Exception e) { }
+        }).start();
     }
 
     @Override
