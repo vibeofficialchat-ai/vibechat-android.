@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -38,6 +39,10 @@ public class MainActivity extends AppCompatActivity {
                 ActivityCompat.requestPermissions(this,
                         new String[]{Manifest.permission.RECORD_AUDIO, Manifest.permission.CAMERA}, REQ_PERMS);
             }
+        }
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 300);
         }
 
         webView = findViewById(R.id.webView);
@@ -68,6 +73,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         webView.loadUrl(URL);
+
+        FirebaseMessaging.getInstance().getToken().addOnSuccessListener(token -> {
+            webView.evaluateJavascript("localStorage.setItem('fcm_token','" + token + "')", null);
+        });
 
         swipeRefresh.setOnRefreshListener(() -> {
             webView.reload();
